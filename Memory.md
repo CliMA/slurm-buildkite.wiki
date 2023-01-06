@@ -9,3 +9,30 @@ Slurm provides three ways of specifying memory requirements for a job
 One problem that may occur with using `--mem` is that if a user just specifies [`--ntasks`](https://slurm.schedmd.com/sbatch.html#OPT_ntasks), the tasks may be scheduled on any combination of nodes; all tasks on a given node must share the same block of memory. In this case, it may be more reliable to specify `--mem-per-cpu` (by default, Slurm will allocate 1 cpu per task: see [`--cpus-per-task`](https://slurm.schedmd.com/sbatch.html#OPT_cpus-per-task) to change this).
 
 Note that [`--exclusive`](https://slurm.schedmd.com/sbatch.html#OPT_exclusive) by itself does _not_ give you access to all the memory: you also need to specify `--mem=0`.
+
+# Investigating memory usage
+
+## Basic Slurm commands
+
+[`sstat`](https://slurm.schedmd.com/sstat.html) can be used while the job is running.
+
+[`sacct`](https://slurm.schedmd.com/sacct.html) can be used after a job is complete: this is from querying the slurm database.
+
+`seff`: computes some basic memory efficiency statistics. It's not clear how reliable/accurate these results are in MPI jobs
+
+### Understanding job steps
+
+`sstat` and `sacct` report numbers for each job step:
+ - `batch` are for programs run directly in the `sbatch` script
+ - `extern` are for programs run in other ways (e.g. if you `ssh` to a node directly)
+ - if an MPI job is launched using [`srun`](https://slurm.schedmd.com/srun.html), then all operations are accounted for under a step named after the program which is launched (e.g. `julia`)
+ - if an MPI job is launched using Open MPI's launcher `mpiexec`, the tasks on the first node are run under the `batch` step, and the remainder are run under the `orted` step.
+
+See https://stackoverflow.com/a/63470885 for more details.
+
+
+## Profiling using HDF5
+
+See https://slurm.schedmd.com/hdf5_profile_user_guide.html
+
+
