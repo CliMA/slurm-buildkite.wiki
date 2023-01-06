@@ -6,7 +6,18 @@ Slurm provides three ways of specifying memory requirements for a job
 * [`--mem-per-cpu`](https://slurm.schedmd.com/sbatch.html#OPT_mem-per-cpu)
 * [`--mem-per-gpu`](https://slurm.schedmd.com/sbatch.html#OPT_mem-per-cpu)
 
-One problem that may occur with using `--mem` is that if a user just specifies [`--ntasks`](https://slurm.schedmd.com/sbatch.html#OPT_ntasks), the tasks may be scheduled on any combination of nodes; all tasks on a given node must share the same block of memory. In this case, it may be more reliable to specify `--mem-per-cpu` (by default, Slurm will allocate 1 cpu per task: see [`--cpus-per-task`](https://slurm.schedmd.com/sbatch.html#OPT_cpus-per-task) to change this).
+where the value is specified as `<number><suffix>`, where the suffix is one of `K` (kilobytes), `M` (megabytes, the default), or `G` gigabytes.
+
+These options be specified in the `agents:` block of a job (or globally for a pipeline):
+```
+      - label: "held suarez (ρθ)"
+        command: "julia --project=examples examples/driver.jl"
+        agents:
+          slurm_mem_per_cpu: 8G
+```
+
+
+One problem that may occur with using `--mem` is that if multiple tasks are specified by [`--ntasks`](https://slurm.schedmd.com/sbatch.html#OPT_ntasks), then the tasks may be scheduled on any combination of nodes; with all tasks on a given node must share the same amount of memory. In this case, it may be more reliable to specify `--mem-per-cpu` (by default, Slurm will allocate 1 cpu per task: see [`--cpus-per-task`](https://slurm.schedmd.com/sbatch.html#OPT_cpus-per-task) to change this).
 
 Note that [`--exclusive`](https://slurm.schedmd.com/sbatch.html#OPT_exclusive) by itself does _not_ give you access to all the memory: you also need to specify `--mem=0`.
 
