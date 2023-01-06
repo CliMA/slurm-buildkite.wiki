@@ -1,5 +1,3 @@
-# Error messages
-
 Below is a collection of error messages you might see.
 
 ## `🚨 Error: The command exited with status 137`
