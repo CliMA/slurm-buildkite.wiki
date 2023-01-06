@@ -1,6 +1,6 @@
 Below is a collection of error messages you might see.
 
-## `🚨 Error: The command exited with status 137`
+## `Error: The command exited with status 137`
 
 This means that a process has received a SIGKILL (signal 9; the exit code is 128 + signal number)
 
