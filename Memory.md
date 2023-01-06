@@ -2,7 +2,7 @@
 
 Slurm provides three ways of specifying memory requirements for a job
 
-* [`--mem`](https://slurm.schedmd.com/sbatch.html#OPT_mem): memory per node, or 0 to get all memory on the node.
+* [`--mem`](https://slurm.schedmd.com/sbatch.html#OPT_mem): memory per node. `--mem=0` to get all memory on the node.
 * [`--mem-per-cpu`](https://slurm.schedmd.com/sbatch.html#OPT_mem-per-cpu)
 * [`--mem-per-gpu`](https://slurm.schedmd.com/sbatch.html#OPT_mem-per-cpu)
 
