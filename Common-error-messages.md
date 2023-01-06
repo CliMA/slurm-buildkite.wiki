@@ -16,11 +16,13 @@ This is often indicative of insufficient memory for a job. One way to fix this i
 
 See https://www.hpc.caltech.edu/documentation/slurm-commands for more details on slurm flags.
 
+## `Error: The command exited with status 135` / `signal (7): Bus error`
 
+This is an issue with reading or writing to disk. One common cause of such problems is memory mapping to the distributed file system: this is used by default with the [JLD2.jl](https://github.com/JuliaIO/JLD2.jl) package, and can be disabled by specifying `iotype=IOStream` in [`jldopen`](https://juliaio.github.io/JLD2.jl/stable/internals/#JLD2.jldopen)/[`jldsave`](https://juliaio.github.io/JLD2.jl/stable/internals/#JLD2.jldsave-Union{Tuple{AbstractString},%20Tuple{T},%20Tuple{AbstractString,%20Any},%20Tuple{AbstractString,%20Any,%20T}}%20where%20T%3C:Union{Type{IOStream},%20Type{JLD2.MmapIO}}).
 
 ## `module: command not found`
 
-This means a node is misconfigured, and is unable to execute the `module` command which is loaded on the cluster. [Open a ticket with IMSS](https://help.caltech.edu/), giving the hostname of the node.
+This means a node is misconfigured, and is unable to execute the `module` command (which should be available on all nodes on the cluster). [Open a ticket with IMSS](https://help.caltech.edu/), giving the hostname of the node.
 
 ## `CUDA error: uncorrectable ECC error encountered (code 214, ERROR_ECC_UNCORRECTABLE)`
  
