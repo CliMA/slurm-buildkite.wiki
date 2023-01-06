@@ -4,17 +4,7 @@ Below is a collection of error messages you might see.
 
 This means that a process has received a SIGKILL (signal 9; the exit code is 128 + signal number)
 
-This is often indicative of insufficient memory for a job. One way to fix this is to request more memory for the job:
-
-```
-      - label: "held suarez (ρθ)"
-        command: "julia --project=examples examples/driver.jl"
-        artifact_paths: "held_suarez/*"
-        agents:           # need to add this
-          slurm_mem: 20GB # need to add this (with appropriate memory request)
-```
-
-See https://www.hpc.caltech.edu/documentation/slurm-commands for more details on slurm flags.
+This is often indicative of insufficient memory for a job. One way to fix this is to request more memory for the job, see [Memory](https://github.com/CliMA/slurm-buildkite/wiki/Memory) for more details.
 
 ## `Error: The command exited with status 135` / `signal (7): Bus error`
 
