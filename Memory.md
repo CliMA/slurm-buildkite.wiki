@@ -9,7 +9,7 @@ Slurm provides three ways of specifying memory requirements for a job
 where the value is specified as `<number><suffix>`, where the suffix is one of `K` (kilobytes), `M` (megabytes, the default), or `G` gigabytes.
 
 These options be specified in the `agents:` block of a job (or globally for a pipeline):
-```
+```yaml
       - label: "held suarez (ρθ)"
         command: "julia --project=examples examples/driver.jl"
         agents:
