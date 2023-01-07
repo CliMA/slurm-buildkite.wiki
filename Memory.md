@@ -23,13 +23,15 @@ Note that [`--exclusive`](https://slurm.schedmd.com/sbatch.html#OPT_exclusive) b
 
 # Investigating memory usage
 
+
+
 ## Basic Slurm commands
 
-[`sstat`](https://slurm.schedmd.com/sstat.html) can be used while the job is running.
+[`sstat`](https://slurm.schedmd.com/sstat.html) gives a snapshot of the memory usage while the job is running. It appears to be the memory currently in use, not the total memory over the whole job/step.
 
-[`sacct`](https://slurm.schedmd.com/sacct.html) can be used after a job is complete: this is from querying the slurm database.
+[`sacct`](https://slurm.schedmd.com/sacct.html) gives a summary by querying the slurm database, however it only reports values for steps which have completed: e.g. if you call it from within a sbatch script, you can get the usage information for any previous `srun` steps, but not those for the `batch` step itself.
 
-`seff`: computes some basic memory efficiency statistics. It's not clear how reliable/accurate these results are in MPI jobs
+`seff`: computes some basic memory efficiency statistics based on `sacct`, however it appears to use some questionable heuristics to get the results for MPI jobs.
 
 ### Understanding job steps
 
@@ -40,7 +42,6 @@ Note that [`--exclusive`](https://slurm.schedmd.com/sbatch.html#OPT_exclusive) b
  - if an MPI job is launched using Open MPI's launcher `mpiexec`, the tasks on the first node are run under the `batch` step, and the remainder are run under the `orted` step.
 
 See https://stackoverflow.com/a/63470885 for more details.
-
 
 ## Profiling using HDF5
 
