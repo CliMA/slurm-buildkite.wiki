@@ -27,7 +27,7 @@ This will generate a single file (with a `.nsys-rep` extension). For example:
   - label: "Nsight - single node profile"
     command:
       - module load nsight-systems/2022.2.1 # or specify in agents: module block
-      - nsys profile --output=report-single --trace=mpi --mpi-impl=openmpi srun --cpu-bind=cores <program>
+      - nsys profile --output=report-single --trace=mpi --mpi-impl=openmpi srun <program>
     artifact_paths:
       - "report-single.nsys-rep"
     agents:
@@ -45,6 +45,10 @@ This will generate a file for each task: you will need to specify a unique name 
  - if using `srun`, use `%q{PMI_RANK}`
  - if using Open MPI's `mpiexec`, use `%q{OMPI_COMM_WORLD_RANK}`
 
+Note that the profiler itself incurs some overhead, which can result in intermittent pauses in the trace. This can be alleviated by allocating an extra CPU core for each task on which to run the profiler (i.e. `--cpus-per-task=2`), and then binding tasks to those cores:
+ - if using `srun`, use `--cpu-bind=cores`
+ - if using Open MPI's `mpiexec`, use `--map-by node:PE=2 --bind-to core`
+
 For example:
 ```yaml
   - label: "Nsight - multi node profile"
@@ -53,6 +57,7 @@ For example:
     artifact_paths:
       - "report-multi-*.nsys-rep"
     agents:
+      slurm_cpus_per_task: 2
       slurm_ntasks_per_node: 2
       slurm_nodes: 2
 ```
