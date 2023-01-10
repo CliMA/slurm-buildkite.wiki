@@ -41,7 +41,10 @@ If the job uses multiple nodes, then you need to use the profiler inside the lau
 ```sh
 <launcher> nsys profile <program>
 ```
-This will generate a file for each 
+This will generate a file for each task: you will need to specify a unique name for each file, which can be done by `--output=` with using `%q` to interpolate an environment variable. To get the MPI rank:
+ - if using `srun`, then you can use `%q{PMI_RANK}`
+ - if using Open MPI's `mpiexec, use `%q{OMPI_COMM_WORLD_RANK}`
+
 For example:
 ```yaml
   - label: "Nsight - multi node profile"
