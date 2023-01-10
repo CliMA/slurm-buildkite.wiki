@@ -18,7 +18,11 @@ It can be used in two ways:
 
 ## Profiler outside launcher
 
-If all the tasks are on a single node, then you can run the profiler outside the launcher: `nsys profile <launcher> <program>`, for example:
+If all the tasks are on a single node, then you can run the profiler outside the launcher:
+```sh
+nsys profile <launcher> <program>
+```
+This will generate a single file (with a `.nsys-rep` extension). For example:
 ```yaml
   - label: "Nsight - single node profile"
     command:
@@ -29,4 +33,23 @@ If all the tasks are on a single node, then you can run the profiler outside the
     agents:
       slurm_ntasks_per_node: 3
       slurm_nodes: 1
+```
+
+## Profiler inside launcher
+
+If the job uses multiple nodes, then you need to use the profiler inside the launcher:
+```sh
+<launcher> nsys profile <program>
+```
+
+```yaml
+  - label: "Nsight - multi node profile"
+    command:
+      - srun --cpu-bind=cores nsys profile --output=report-multi-%q{PMI_RANK} --trace=mpi --mpi-impl=openmpi julia --project=.ci .ci/mpi.jl
+    artifact_paths:
+      - "report-multi-*.nsys-rep"
+    agents:
+      slurm_ntasks_per_node: 2
+      slurm_nodes: 2
+      slurm_mem_per_cpu: 4G
 ```
