@@ -41,7 +41,8 @@ If the job uses multiple nodes, then you need to use the profiler inside the lau
 ```sh
 <launcher> nsys profile <program>
 ```
-
+This will generate a file for each 
+For example:
 ```yaml
   - label: "Nsight - multi node profile"
     command:
@@ -51,5 +52,4 @@ If the job uses multiple nodes, then you need to use the profiler inside the lau
     agents:
       slurm_ntasks_per_node: 2
       slurm_nodes: 2
-      slurm_mem_per_cpu: 4G
 ```
