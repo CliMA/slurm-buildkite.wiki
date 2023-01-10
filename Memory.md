@@ -47,4 +47,19 @@ See https://stackoverflow.com/a/63470885 for more details.
 
 See https://slurm.schedmd.com/hdf5_profile_user_guide.html
 
-
+1. launch `srun` or `sbatch` with `--profile=Task`, and optionally `--acctg-freq=n` where `n` is the sampling interval in seconds (default = 30).
+2. After the job or step has completed, call  [`sh5util -j <jobid>`](https://slurm.schedmd.com/sh5util.html) to create the HDF5 file.
+  - if you just profile a single step (i.e. attach `--profile=Task` to `srun` instead of `sbatch`), then you can call `sh5util` in the same job, e.g.
+```yaml
+  - label: "memory profile"
+    command:
+      - srun --profile=task --acctg-freq=10 julia -e 'X = ones(UInt8, 1024^3); sleep(60); println(sum(X))' # allocate 1GB
+      - sh5util -j $$SLURM_JOB_ID # create HDF5 file
+      - sh5util -j $$SLURM_JOB_ID -E --series=Tasks -l Node:TimeSeries # extract data to CSV
+    artifact_paths:
+      - "job_*.h5"
+      - "extract_*.csv"
+    agents:
+      slurm_ntasks_per_node: 3
+      slurm_mem_per_cpu: 4G
+```
