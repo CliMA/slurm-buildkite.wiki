@@ -27,7 +27,7 @@ Note that [`--exclusive`](https://slurm.schedmd.com/sbatch.html#OPT_exclusive) b
 
 ## Basic Slurm commands
 
-[`sstat`](https://slurm.schedmd.com/sstat.html) gives a snapshot of the memory usage while the job is running. It appears to be the memory currently in use, not the total memory over the whole job/step.
+[`sstat`](https://slurm.schedmd.com/sstat.html) gives a snapshot of the memory usage while the job is running: this is the memory currently in use, not the total/maximum memory over the whole job/step.
 
 [`sacct`](https://slurm.schedmd.com/sacct.html) gives a summary by querying the slurm database, however it only reports values for steps which have completed: e.g. if you call it from within a sbatch script, you can get the usage information for any previous `srun` steps, but not those for the `batch` step itself.
 
