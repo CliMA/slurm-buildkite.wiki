@@ -88,6 +88,12 @@ perl: error: Sending PersistInit msg: No such file or directory
 perl: error: DBD_GET_JOBS_COND failure: Unspecified error
 ```
 
+## LLVM ERROR: Do not know how to split the result of this operator!
+
+This message can be indicative of a corrupted depot. To solve it, go to the dedicated [clear depot pipeline](https://buildkite.com/clima/climaatmos-cleardepot) and do `New Build` (you can use "clear depot" as the build message).
+
+**Caution**: if you want to clear the depot, it is better to do this when no other builds are running. Otherwise, the depot can easily get corrupted again (and initializing a new depot typically takes ~15 min). Always warn team members about clearing the depot so that everybody knows. 
+
 ## 🚨 Error: The global post-command hook exited with status 2
 
 TODO: document
