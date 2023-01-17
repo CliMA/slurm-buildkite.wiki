@@ -23,7 +23,17 @@ Note that [`--exclusive`](https://slurm.schedmd.com/sbatch.html#OPT_exclusive) b
 
 # Investigating memory usage
 
+## Plotting memory usage over time
 
+To create a plot of memory usage and elapsed time by job step over time, add the following to the end of your pipeline:
+```yaml
+  - wait
+  - label: ":chart_with_downwards_trend: build history"
+    command:
+      - build_history staging # name of branch to plot
+    artifact_paths:
+      - "build_history.html"
+```
 
 ## Basic Slurm commands
 
