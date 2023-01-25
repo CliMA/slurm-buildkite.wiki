@@ -21,5 +21,5 @@ steps:
 
   - wait
 
-# all other steps
+  # all other steps
 ```
