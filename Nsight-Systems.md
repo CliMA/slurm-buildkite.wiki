@@ -61,3 +61,7 @@ For example:
       slurm_ntasks_per_node: 2
       slurm_nodes: 2
 ```
+
+# Known issues
+
+- Certain versions can hang when writing to a file. See https://forums.developer.nvidia.com/t/nsys-hanging-on-slurm-cluster/239975
