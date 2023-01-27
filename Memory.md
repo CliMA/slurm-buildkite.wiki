@@ -25,9 +25,12 @@ Note that [`--exclusive`](https://slurm.schedmd.com/sbatch.html#OPT_exclusive) b
 
 ## Plotting memory usage over time
 
-To create a plot of memory usage and elapsed time by job step over time, add the following to the end of your pipeline:
+The [`build_history`](https://github.com/CliMA/slurm-buildkite/blob/master/bin/build_history) utility plots memory usage and elapsed time by job step over time for a given branch, plus the current build. It generates a `build_history.html` file which includes the plots.
+
+Basic usage is to add the following to the end of your pipeline:
 ```yaml
   - wait
+
   - label: ":chart_with_downwards_trend: build history"
     command:
       - build_history staging # name of branch to plot
