@@ -26,6 +26,7 @@ ProfileCanvas.view(Profile.fetch())
 ## Interpretation
 - here is an example of a flane graph:
 
+![canvas](https://user-images.githubusercontent.com/38083334/214998641-e6f352b4-f823-4c5f-927c-5eee335069b5.png)
 
 - each row along the y-axis represents a level of backtraces. In this case the lowermost level is at the top, and the top level represents what is directly being run on the CPU. The stacks in each level are sorted alphabetically (not chronologically, like flame _charts_). The column width is proportional to the presence in samples (related to allocations). The colors are random. 
 
