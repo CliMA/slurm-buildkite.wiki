@@ -1,4 +1,3 @@
-# Flame Graphs
 - use for single-process (un)threaded performance CPU profiling of individual stack traces. It provides a tree representation of a set of backtraces, showing the dependence and CPU cost of each function. 
 
 ## Setup
