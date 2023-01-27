@@ -23,7 +23,7 @@ ProfileCanvas.view(Profile.fetch())
 ```
 
 ## Interpretation
-- here is an example of a flane graph:
+- here is an example of a flame graph:
 
 ![canvas](https://user-images.githubusercontent.com/38083334/214998641-e6f352b4-f823-4c5f-927c-5eee335069b5.png)
 
