@@ -1,6 +1,6 @@
 # Splitting commands over multiple lines
 
-If you have a really long command, you can split it over multiple lines by using a multiline yaml block, e.g.
+If you have a really long command, you can split it over multiple lines by using a [multiline yaml block](https://yaml-multiline.info/), e.g.
 ```yaml
         command: >
           julia --color=yes --project=examples examples/hybrid/driver.jl
