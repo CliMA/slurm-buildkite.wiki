@@ -1,1 +1,17 @@
-Welcome to the slurm-buildkite wiki!
+Using Slurm-Buildkite
+
+# Basics
+
+- [Tips(https://github.com/CliMA/slurm-buildkite/wiki/Tips)
+- [Common error messages](https://github.com/CliMA/slurm-buildkite/wiki/Common-error-messages)
+- [Memory](https://github.com/CliMA/slurm-buildkite/wiki/Memory)
+
+# Software
+
+- [Julia](https://github.com/CliMA/slurm-buildkite/wiki/Julia)
+- [MPI](https://github.com/CliMA/slurm-buildkite/wiki/MPI)
+
+# Tools and monitoring
+
+- [Nsight Systems](https://github.com/CliMA/slurm-buildkite/wiki/Nsight-Systems)
+- [Flame graphs](https://github.com/CliMA/slurm-buildkite/wiki/Flame-Graphs)
