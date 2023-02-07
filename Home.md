@@ -2,7 +2,7 @@ Using Slurm-Buildkite
 
 # Basics
 
-- [Tips(https://github.com/CliMA/slurm-buildkite/wiki/Tips)
+- [Tips](https://github.com/CliMA/slurm-buildkite/wiki/Tips)
 - [Common error messages](https://github.com/CliMA/slurm-buildkite/wiki/Common-error-messages)
 - [Memory](https://github.com/CliMA/slurm-buildkite/wiki/Memory)
 
