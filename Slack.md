@@ -10,6 +10,13 @@ the options are:
   - if sending to a channel, you will first have to add the `climabot` app to the channel
 - `-x message`: the text string to send
 
+## Example
+
+```yaml
+  - command:
+      - slack-message -c "#slurm-buildkite-testing" -x "hello from $$BUILDKITE_BUILD_URL"
+```
+
 # Uploading files/images
 ```
 slack-upload [opts...]
