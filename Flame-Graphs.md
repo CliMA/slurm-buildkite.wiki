@@ -7,25 +7,43 @@ There are two steps:
 - generate the flame graphs: we currently recommend using the [ProfileCanvas.jl](https://github.com/pfitzseb/ProfileCanvas.jl) package
 
 ## Setup
-- Setup the code you want to profile as a tree of functions. Profiling is difficult / futile for code monoliths. Here we call this function `do_work!(::IntegratorObject)` which takes in an `integrator` object that contains a model setup and time stepping information. 
+
+- Although you can profile any block of code, it is generally easiest if you run it on a single function invocation.
+- You should run the code first to trigger compilation (otherwise you will be profiling the compilation process).
+
+Here we call this function `step!(integrator)` which takes in an `integrator` object that contains a model setup and time stepping information, and runs one step of the model.
 - It suffices to run your code for one or two timesteps.
-- Ensure you compile your code before profiling. 
-```
-do_work!(integrator) # compile first
-```
-- then profile the `do_work!` function tree
-```
+
+### Timing profiling
+
+```julia
+# trigger compilation
+step!(integrator)
+
+# profile the `step!` function
 import Profile
-Profile.clear_malloc_data()
 Profile.clear()
-prof = Profile.@profile begin
-    do_work!(integrator)
-end
-```
-- to view the flame graph
-```
+Profile.@profile step!(integrator)
+profile = Profile.fetch()
+
+# generate flame graph
 import ProfileCanvas
-ProfileCanvas.view(Profile.fetch())
+profile_flamegraph = ProfileCanvas.view(profile) # generate flame graph from profile
+ProfileCanvas.html_file("timing.html", profile_flamegraph) # save to file
+```
+
+### Allocation profiling
+
+```julia
+# trigger compilation
+step!(integrator)
+
+# profile the allocations in `step!`
+Profile.Allocs.clear()
+Profile.Allocs.@profile sample_rate=0.1 step!(integrator) # sample 10% of allocations
+allocs_profile = Profile.Allocs.fetch()
+allocs_flamegraph = ProfileCanvas.view_allocs(allocs_profile) # generate flame graph from allocation profile
+ProfileCanvas.html_file("allocs.html", allocs_flamegraph) # save to file
 ```
 
 ## Interpretation
