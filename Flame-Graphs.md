@@ -4,7 +4,7 @@ There are two steps:
 - Collect the profile trace: see [_Profiling_ in the Julia manual](https://docs.julialang.org/en/v1/manual/profile/)
   - [`Profile.@profile`](https://docs.julialang.org/en/v1/stdlib/Profile/#Profile.@profile) to collect the stack traces based on periodic sampling: this is helpful for determining how much time is spect in each function.
   - [`Profile.Allocs.@profile`](https://docs.julialang.org/en/v1/stdlib/Profile/#Profile.Allocs.@profile) to collect the stack traces from memory allocations: this is helpful for identifying where memory allocations occur in the code.
-- generate the flame graphs: we currently recommend using the [ProfileCanvas.jl](https://github.com/pfitzseb/ProfileCanvas.jl) package
+- generate the flame graphs: we currently recommend using the [ProfileCanvas.jl](https://github.com/pfitzseb/ProfileCanvas.jl) package which can export interactive HTML files, which can be uploaded as Buildkite artifacts.
 
 ## Usage
 
