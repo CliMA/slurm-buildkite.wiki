@@ -39,6 +39,7 @@ ProfileCanvas.html_file("timing.html", profile_flamegraph) # save to file
 step!(integrator)
 
 # profile the allocations in `step!`
+import Profile
 Profile.Allocs.clear()
 Profile.Allocs.@profile sample_rate=0.1 step!(integrator) # sample 10% of allocations
 allocs_profile = Profile.Allocs.fetch()
