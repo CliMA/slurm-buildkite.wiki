@@ -6,7 +6,7 @@ There are two steps:
   - [`Profile.Allocs.@profile`](https://docs.julialang.org/en/v1/stdlib/Profile/#Profile.Allocs.@profile) to collect the stack traces from memory allocations: this is helpful for identifying where memory allocations occur in the code.
 - generate the flame graphs: we currently recommend using the [ProfileCanvas.jl](https://github.com/pfitzseb/ProfileCanvas.jl) package
 
-## Setup
+## Usage
 
 - Although you can profile any block of code, it is generally easiest if you run it on a single function invocation.
 - You should run the code first to trigger compilation (otherwise you will be profiling the compilation process).
