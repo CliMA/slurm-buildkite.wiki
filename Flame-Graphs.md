@@ -1,8 +1,10 @@
-- use for single-process (un)threaded performance CPU profiling of individual stack traces. It provides a tree representation of a set of backtraces, showing the dependence and CPU cost of each function. 
+Flame graphs provide a tree representation of a set of sampled stack traces, and can be used to show either CPU cost or memory allocations of a single process. 
 
 There are two steps:
-- collect the profile trace
-- generate the flame graph using the [ProfileCanvas.jl](https://github.com/pfitzseb/ProfileCanvas.jl) package 
+- Collect the profile trace: see the [_Profiling_ in the Julia manual](https://docs.julialang.org/en/v1/manual/profile/)
+  - [`Profile.@profile`](https://docs.julialang.org/en/v1/stdlib/Profile/#Profile.@profile) to collect the stack traces based on periodic sampling: this is helpful for determining how much time is spect in each function.
+  - [`Profile.Allocs.@profile`](https://docs.julialang.org/en/v1/stdlib/Profile/#Profile.Allocs.@profile) to collect the stack traces from memory allocations: this is helpful for identifying where memory allocations occur in the code.
+- generate the flame graphs: we currently recommend using the [ProfileCanvas.jl](https://github.com/pfitzseb/ProfileCanvas.jl) package
 
 ## Setup
 - Setup the code you want to profile as a tree of functions. Profiling is difficult / futile for code monoliths. Here we call this function `do_work!(::IntegratorObject)` which takes in an `integrator` object that contains a model setup and time stepping information. 
