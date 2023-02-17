@@ -42,11 +42,11 @@ step!(integrator)
 import Profile
 Profile.Allocs.clear()
 Profile.Allocs.@profile sample_rate=0.1 step!(integrator) # sample 10% of allocations
-allocs_profile = Profile.Allocs.fetch()
+allocs = Profile.Allocs.fetch()
 
 # generate flame graph
 import ProfileCanvas
-allocs_flamegraph = ProfileCanvas.view_allocs(allocs_profile) # generate flame graph from allocation profile
+allocs_flamegraph = ProfileCanvas.view_allocs(allocs) # generate flame graph from allocation profile
 ProfileCanvas.html_file("allocs.html", allocs_flamegraph) # save to file
 ```
 
