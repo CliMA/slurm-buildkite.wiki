@@ -45,3 +45,11 @@ code tunnel
 1. Submit the job via `sbatch vscode.sh`.
 2. Check the output of `cat vscode.out` and authenticate the token.
 3. You should now be able to connect as before, but this time you should be running on a compute node.
+
+
+### Shutting down
+
+You can close the server by canceling the slurm job
+```
+scancel --name=vscode
+```
