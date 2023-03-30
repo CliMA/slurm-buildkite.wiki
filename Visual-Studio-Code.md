@@ -36,20 +36,21 @@ Save the following as `vscode.sh`:
 
 module load git/2.37.2 julia/1.8.5 cuda/11.2 ucx/1.13.1_cuda-11.2 openmpi/4.1.5_cuda-11.2 hdf5/1.14.0-ompi415
 export JULIA_CUDA_USE_BINARYBUILDER=false
+export JULIA_CUDA_MEMORY_POOL=none
 export JULIA_NUM_PRECOMPILE_TASKS=8
 
 export VSCODE_CLI_DISABLE_KEYCHAIN_ENCRYPT=1 # disables encryption of login token, so you don't need to re-enter code when switching machines
 code tunnel
 ```
 
-## 4. Submit and connect
+## Submit and connect
 
 1. Submit the job via `sbatch vscode.sh`.
 2. Check the output of `cat vscode.out` and authenticate the token.
 3. You should now be able to connect as before, but this time you should be running on a compute node.
 
 
-## 5. Shutting down
+## Shutting down
 
 You can close the server by canceling the slurm job
 ```sh
