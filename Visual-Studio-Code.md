@@ -39,7 +39,9 @@ export JULIA_CUDA_USE_BINARYBUILDER=false
 export JULIA_CUDA_MEMORY_POOL=none
 export JULIA_NUM_PRECOMPILE_TASKS=8
 
-export VSCODE_CLI_DISABLE_KEYCHAIN_ENCRYPT=1 # disables encryption of login token, so you don't need to re-enter code when switching machines
+# disables encryption of login token, so you don't need to re-enter code when switching machines
+export VSCODE_CLI_DISABLE_KEYCHAIN_ENCRYPT=1 
+
 code tunnel
 ```
 
