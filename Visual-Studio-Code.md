@@ -10,7 +10,7 @@ This can be downloaded from https://code.visualstudio.com/download# (you want th
 wget https://code.visualstudio.com/sha/download\?build\=stable\&os\=cli-alpine-x64 -O vscode-cli.tar.gz
 tar -xzf vscode-cli.tar.gz
 ```
-put the `code` executable somewhere in your path.
+put the `code` executable somewhere in your `PATH`.
 
 ### Check it works on the login node
 
