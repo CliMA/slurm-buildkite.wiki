@@ -1,26 +1,28 @@
 # Running on the cluster
 
-## 1. Install VSCode CLI on the cluster
+## Install VSCode CLI on the cluster
 
-This can be downloaded from https://code.visualstudio.com/download# (you want the `x64 CLI` version) extract this to your home directory.
+1. SSH to the login node on the cluster
+2. Download and extract the "x64 CLI" binary from https://code.visualstudio.com/download# by running the following:
 
-```sh
-wget https://code.visualstudio.com/sha/download\?build\=stable\&os\=cli-alpine-x64 -O vscode-cli.tar.gz
-tar -xzf vscode-cli.tar.gz
-```
-put the `code` executable somewhere in your `PATH`.
+   ```sh
+   wget https://code.visualstudio.com/sha/download\?build\=stable\&os\=cli-alpine-x64 -O vscode-cli.tar.gz
+   tar -xzf vscode-cli.tar.gz
+   ```
 
-## 2. Check it works on the login node
+   Move the `code` executable somewhere in your `PATH`.
 
-Run the following
-```sh
-code tunnel
-```
-and follow the prompts. You can connect either via the browser, or via your local VSCode by installing the "Remote - tunnels" extension, and connecting via the remote explorer tab.
+3. Check that it works by running the following
+   ```sh
+   code tunnel
+   ```
+   and follow the prompts.
 
-You can close the session on the server via Ctrl-C.
+4. You can connect either via the browser, or via your local VSCode by installing the "Remote - tunnels" extension, and connecting via the remote explorer tab.
 
-## 3. Create script
+5. You can close the session on the server via Ctrl-C.
+
+## Create script a script to run `code tunnel`
 
 Save the following as `vscode.sh`:
 ```sh
