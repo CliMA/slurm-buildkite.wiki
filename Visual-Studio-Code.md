@@ -38,7 +38,7 @@ module load git/2.37.2 julia/1.8.5 cuda/11.2 ucx/1.13.1_cuda-11.2 openmpi/4.1.5_
 export JULIA_CUDA_USE_BINARYBUILDER=false
 export JULIA_NUM_PRECOMPILE_TASKS=8
 
-export VSCODE_CLI_DISABLE_KEYCHAIN_ENCRYPT=1 # disables encryption of login token, so you don't need to re-enter token when switching machines
+export VSCODE_CLI_DISABLE_KEYCHAIN_ENCRYPT=1 # disables encryption of login token, so you don't need to re-enter code when switching machines
 code tunnel
 ```
 
