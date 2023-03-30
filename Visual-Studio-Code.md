@@ -1,8 +1,6 @@
-# Visual Studio Code
+# Running on the cluster
 
-## Running on the cluster
-
-### Install VSCode CLI on the cluster
+## 1. Install VSCode CLI on the cluster
 
 This can be downloaded from https://code.visualstudio.com/download# (you want the `x64 CLI` version) extract this to your home directory.
 
@@ -12,7 +10,7 @@ tar -xzf vscode-cli.tar.gz
 ```
 put the `code` executable somewhere in your `PATH`.
 
-### Check it works on the login node
+## 2. Check it works on the login node
 
 Run the following
 ```sh
@@ -22,7 +20,7 @@ and follow the prompts. You can connect either via the browser, or via your loca
 
 You can close the session on the server via Ctrl-C.
 
-### Create script
+## 3. Create script
 
 Save the following as `vscode.sh`:
 ```sh
@@ -42,14 +40,14 @@ export VSCODE_CLI_DISABLE_KEYCHAIN_ENCRYPT=1 # disables encryption of login toke
 code tunnel
 ```
 
-### Submit and connect
+## 4. Submit and connect
 
 1. Submit the job via `sbatch vscode.sh`.
 2. Check the output of `cat vscode.out` and authenticate the token.
 3. You should now be able to connect as before, but this time you should be running on a compute node.
 
 
-### Shutting down
+## 5. Shutting down
 
 You can close the server by canceling the slurm job
 ```sh
