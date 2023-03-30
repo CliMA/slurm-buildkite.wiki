@@ -4,12 +4,13 @@
 
 ### Install VSCode CLI on the cluster
 
-This can be downloaded from https://code.visualstudio.com/download# (you want the `x64 CLI` version), or directly via:
+This can be downloaded from https://code.visualstudio.com/download# (you want the `x64 CLI` version) extract this to your home directory.
 
 ```sh
-wget https://code.visualstudio.com/sha/download?build=stable&os=cli-alpine-x64
+wget https://code.visualstudio.com/sha/download\?build\=stable\&os\=cli-alpine-x64 -O vscode-cli.tar.gz
+tar -xzf vscode-cli.tar.gz
 ```
-extract this to your home directory, and put it somewhere in your path.
+put the `code` executable somewhere in your path.
 
 ### Check it works on the login node
 
