@@ -50,6 +50,6 @@ code tunnel
 ### Shutting down
 
 You can close the server by canceling the slurm job
-```
+```sh
 scancel --name=vscode
 ```
