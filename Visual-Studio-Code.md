@@ -16,11 +16,11 @@
    ```sh
    code tunnel
    ```
-, or
+   , or
    ```sh
    ./code tunnel
    ```
-in the `code` directory if `code` is _not_ in your `PATH`,
+   in the `code` directory if `code` is _not_ in your `PATH`,
    and follow the prompts.
 
 4. You can connect either via the browser, or via your local VSCode by installing the "Remote - tunnels" extension, and connecting via the remote explorer tab.
