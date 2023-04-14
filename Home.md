@@ -13,5 +13,6 @@ Using Slurm-Buildkite
 
 # Tools and monitoring
 
+- [Visual Studio Code](https://github.com/CliMA/slurm-buildkite/wiki/Visual-Studio-Code)
 - [Nsight Systems](https://github.com/CliMA/slurm-buildkite/wiki/Nsight-Systems)
 - [Flame graphs](https://github.com/CliMA/slurm-buildkite/wiki/Flame-Graphs)
