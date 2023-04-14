@@ -36,7 +36,8 @@ By default, mpiexec will redirect stdout and stderr from all processes to the ma
 A simple solution is to launch a background process that watches the output from one of these output files, and writes it to stdout. e.g.
 ```yaml
     command:
-      - ": > print-out-0.log && tail -F print-out-0.log &" # print log in background
+      - ": > print-out-0.log"
+      - tail -F print-out-0.log & # print log in background
       - srun --output=print-out-%t.log <executable>
       - sleep 1 # give time for log to print
 ```
