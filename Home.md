@@ -2,9 +2,11 @@ Using Slurm-Buildkite
 
 # Basics
 
+- [Pipeline configuration](https://github.com/CliMA/slurm-buildkite/wiki/Pipeline-configuration)
 - [Tips](https://github.com/CliMA/slurm-buildkite/wiki/Tips)
 - [Common error messages](https://github.com/CliMA/slurm-buildkite/wiki/Common-error-messages)
 - [Memory](https://github.com/CliMA/slurm-buildkite/wiki/Memory)
+
 
 # Software
 
