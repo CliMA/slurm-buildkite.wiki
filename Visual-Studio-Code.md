@@ -61,5 +61,5 @@ code tunnel
 
 You can close the server by canceling the slurm job
 ```sh
-scancel --name=vscode
+scancel --me --name=vscode
 ```
