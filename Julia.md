@@ -23,3 +23,33 @@ steps:
 
   # all other steps
 ```
+
+# Preferences
+
+Some packages use [Preferences.jl](https://github.com/JuliaPackaging/Preferences.jl) to manage compile-time specific options. A useful pattern to apply them to the whole pipeline is to create a custom `[Julia]Project.toml` file in a specific location (I commonly use `.buildkite/JuliaProject.toml` to emphasize it applies to Julia):
+```toml
+# .buildkite/JuliaProject.toml
+[extras]
+CUDA_Runtime_jll = "76a88914-d11a-5bdc-97e0-2f5a05c973a2"
+HDF5_jll = "0234f1f7-429e-5d53-9886-15a909be8d59"
+MPIPreferences = "3da0fdf6-3ccc-4f1b-acd9-58baa6c99267"
+
+[preferences.CUDA_Runtime_jll]
+version = "local"
+
+[preferences.HDF5_jll]
+libhdf5_path = "libhdf5"
+libhdf5_hl_path = "libhdf5_hl"
+
+[preferences.MPIPreferences]
+_format = "1.0"
+abi = "OpenMPI"
+binary = "system"
+libmpi = "libmpi"
+mpiexec = "srun"
+```
+And then append this to the `JULIA_LOAD_PATH` in the pipeline:
+```yaml
+env:
+  JULIA_LOAD_PATH: "${JULIA_LOAD_PATH}:${BUILDKITE_BUILD_CHECKOUT_PATH}/.buildkite"
+```
