@@ -1,4 +1,6 @@
+# Using the system CUDA runtime library
 
+The CUDA runtime library is quite a large download: using the library installed on the cluster can save significant overhead.
 
 # CUDA-aware MPI
 
