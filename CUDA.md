@@ -1,6 +1,6 @@
 # Using the system CUDA runtime library
 
-The CUDA runtime library is quite a large download: using the library installed on the cluster can save significant overhead.
+The CUDA runtime library is quite a large download: using the library installed on the cluster can save significant overhead. For CUDA.jl 4 or later, you set the CUDA_Runtime_jll.jl preferences to `version = "local"`. See [Julia - Preferences](https://github.com/CliMA/slurm-buildkite/wiki/Julia#preferences).
 
 # CUDA-aware MPI
 
