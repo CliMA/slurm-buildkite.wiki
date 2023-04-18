@@ -12,6 +12,7 @@ Using Slurm-Buildkite
 
 - [Julia](https://github.com/CliMA/slurm-buildkite/wiki/Julia)
 - [MPI](https://github.com/CliMA/slurm-buildkite/wiki/MPI)
+- [CUDA](https://github.com/CliMA/slurm-buildkite/wiki/CUDA)
 
 # Tools and monitoring
 
