@@ -58,6 +58,7 @@ ProfileCanvas.html_file("allocs.html", allocs_flamegraph) # save to file
 - each row along the y-axis represents a level of backtraces. In this case the lowermost level is at the top, and the top level represents what is directly being run on the CPU. The stacks in each level are sorted alphabetically (not chronologically, like flame _charts_). The column width is proportional to the presence in samples (related to allocations). The colors are grouped into runtime-dispatch, gc, compilation and default. The intensity is random. 
 
 # References
+- [Julia VSCode profiler integration](https://www.julia-vscode.org/docs/dev/userguide/profiler/)
 - [Buildkite implementation in ClimaAtmos](https://github.com/CliMA/ClimaAtmos.jl/blob/f74bfe3dfb02b8a02b0900622659c76298b6ca44/perf/flame.jl)
 - [FlameGraphs.jl](https://timholy.github.io/FlameGraphs.jl/stable/)
 - [Profile.jl](https://docs.julialang.org/en/v1/manual/profile/)
