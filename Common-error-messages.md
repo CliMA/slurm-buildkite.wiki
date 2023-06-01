@@ -98,4 +98,9 @@ This message can be indicative of a corrupted depot. To solve it, go to the dedi
 
 TODO: document
 
+## `DivideError: integer division error` when calling `norm`
+
+This is caused when attempting to use the Julia CUDA runtime artifact, while also having a `cuda` cluster module loaded. You should either (a) [configure CUDA to use the local CUDA runtime](https://cuda.juliagpu.org/stable/installation/overview/#CUDA-toolkit) (preferred), or not load a `cuda` module.
+
+See https://github.com/JuliaGPU/CUDA.jl/issues/1755 for more details.
 
