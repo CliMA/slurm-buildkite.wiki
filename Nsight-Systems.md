@@ -64,5 +64,5 @@ For example:
 
 # Known issues
 
-- Certain versions can hang when writing to a file. See https://forums.developer.nvidia.com/t/nsys-hanging-on-slurm-cluster/239975
+- Certain versions can hang when writing to a file on Slurm. See https://forums.developer.nvidia.com/t/nsys-hanging-on-slurm-cluster/239975
 - OS runtime tracing (default if no `--trace` is specified) causes problems with Julia. Specify `--trace` manually without the `osrt` option. See https://forums.developer.nvidia.com/t/fail-to-launch-nsight-system-in-julia/255649/2?u=simonbyrne1
