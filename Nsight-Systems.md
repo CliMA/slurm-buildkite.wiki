@@ -3,7 +3,7 @@
 
 # Basic usage
 
-It is installed on the cluster as the `nsight-systems/2022.2.1` module.
+It is installed on the cluster as the `nsight-systems/nsight-systems/2023.2.1` module.
 
 ```sh
 nsys profile <program>
