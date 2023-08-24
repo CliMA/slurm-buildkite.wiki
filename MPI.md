@@ -27,7 +27,11 @@ There are several different MPI launchers available on the cluster:
   - [Open MPI](https://www.open-mpi.org/doc/current/man1/mpiexec.1.php), also known as `orterun`
   - [MPICH](https://www.mpich.org/static/docs/latest/www1/mpiexec.html).
 
-In general, I would recommend using `srun` if possible.
+In general, I would recommend using `srun` if possible, since:
+- when one process is killed, it prints that error before all the others.
+- it collects statistics more accurately (see [Memory#basic-slurm-commands](Memory#basic-slurm-commands)).
+
+One slightly weird difference is that it if one process dies, it doesn't kill all the other jobs by default. You can fix this by using `srun --kill-on-bad-exit=1` (or setting the environment `SLURM_KILL_BAD_EXIT=1`).
 
 # Managing output
 
