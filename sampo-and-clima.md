@@ -1,4 +1,4 @@
-- `sampo.gps.caltech.edu` is the GPS file server
+- `sampo.gps.caltech.edu` is the CliMA file server
 - `clima.gps.caltech.edu` is the CliMA GPU node with 8x NVIDIA A100
 
 # Getting access
