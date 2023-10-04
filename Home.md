@@ -7,6 +7,12 @@ Using Slurm-Buildkite
 - [Common error messages](https://github.com/CliMA/slurm-buildkite/wiki/Common-error-messages)
 - [Memory](https://github.com/CliMA/slurm-buildkite/wiki/Memory)
 
+# Machines
+
+- [Central](https://github.com/CliMA/slurm-buildkite/wiki/Central] (Resnick High Performance Computing Center aka "central")
+- [`clima`](https://github.com/CliMA/slurm-buildkite/wiki/clima) (A100 node)
+- [`sampo`](https://github.com/CliMA/slurm-buildkite/wiki/sampo) (storage)
+
 
 # Software
 
