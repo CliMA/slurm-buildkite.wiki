@@ -9,7 +9,7 @@ Using Slurm-Buildkite
 
 # Machines
 
-- [Central](https://github.com/CliMA/slurm-buildkite/wiki/Central] (Resnick High Performance Computing Center aka "central")
+- [Central](https://github.com/CliMA/slurm-buildkite/wiki/Central) (Resnick High Performance Computing Center aka "central")
 - [`clima`](https://github.com/CliMA/slurm-buildkite/wiki/clima) (A100 node)
 - [`sampo`](https://github.com/CliMA/slurm-buildkite/wiki/sampo) (storage)
 
