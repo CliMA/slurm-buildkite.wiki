@@ -107,3 +107,31 @@ This is caused when attempting to use the Julia CUDA runtime artifact, while als
 
 See https://github.com/JuliaGPU/CUDA.jl/issues/1755 for more details.
 
+## `The call to cuIpcOpenMemHandle failed. This is an unrecoverable error`
+
+Example:
+```
+--------------------------------------------------------------------------
+The call to cuIpcOpenMemHandle failed. This is an unrecoverable error
+and will cause the program to abort.
+  Hostname:                         clima
+  cuIpcOpenMemHandle return value:  1
+  address:                          0x7fd865200000
+Check the cuda.h file for what the return value means. A possible cause
+for this is not enough free device memory.  Try to reduce the device
+memory footprint of your application.
+--------------------------------------------------------------------------
+[clima.gps.caltech.edu:1868819] Failed to register remote memory, rc=-1
+```
+
+There are two typical causes:
+
+1. [CUDA-aware MPI is not compatible with the (default) pool allocator in CUDA.jl](https://juliaparallel.org/MPI.jl/stable/knownissues/#Memory-pool). Solution is to disable the CUDA.jl memory pool:
+   ```sh
+   export JULIA_CUDA_MEMORY_POOL=none
+   ```
+
+2. [Slurm is restricting access to GPUs on different ranks](https://github.com/open-mpi/ompi/issues/11949). Disable Slurm GPU binding: launch `srun` with `--gpu-bind=none`, or set
+    ```sh
+    export SLURM_GPU_BIND=none
+    ```
