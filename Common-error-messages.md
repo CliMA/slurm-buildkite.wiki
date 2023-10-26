@@ -155,7 +155,7 @@ SLURM, depending upon the SLURM version you are using:
 Please configure as appropriate and try again.
 ```
 
-If this error is occurring on the Caltech HPC when using NetCDF.jl, it is because NetCDF.jl is attempted to use the JLL-provided MPI instead of the system one. 
+If this error is occurring on the Caltech HPC when using NetCDF.jl, it is because NetCDF.jl is attempting to use the JLL-provided MPI instead of the system one. 
 
 To fix this, you need to include the following snippet. It will cause NetCDF to use the correct version of MPI.
 ```
