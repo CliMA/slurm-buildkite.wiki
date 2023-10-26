@@ -135,3 +135,28 @@ There are two typical causes:
     ```sh
     export SLURM_GPU_BIND=none
     ```
+
+## OMPI was not built with SLURM's PMI support
+
+```
+The application appears to have been direct launched using "srun",
+but OMPI was not built with SLURM's PMI support and therefore cannot
+execute. There are several options for building PMI support under
+SLURM, depending upon the SLURM version you are using:
+
+  version 16.05 or later: you can use SLURM's PMIx support. This
+  requires that you configure and build SLURM --with-pmix.
+
+  Versions earlier than 16.05: you must use either SLURM's PMI-1 or
+  PMI-2 support. SLURM builds PMI-1 by default, or you can manually
+  install PMI-2. You must then build Open MPI using --with-pmi pointing
+  to the SLURM PMI library location.
+
+Please configure as appropriate and try again.
+```
+
+If this error is occurring on the Caltech HPC when using NetCDF.jl, it is because NetCDF.jl is attempted to use the JLL-provided MPI instead of the system one. 
+To fix this, you need to include the following snippet. It will cause NetCDF to use the correct version of MPI.
+```
+using ClimaComms; ClimaComms.init(ClimaComms.context())
+```
