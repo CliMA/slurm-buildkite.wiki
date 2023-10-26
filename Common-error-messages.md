@@ -137,7 +137,7 @@ There are two typical causes:
     ```
 
 ## OMPI was not built with SLURM's PMI support
-
+Error:
 ```
 The application appears to have been direct launched using "srun",
 but OMPI was not built with SLURM's PMI support and therefore cannot
@@ -156,6 +156,7 @@ Please configure as appropriate and try again.
 ```
 
 If this error is occurring on the Caltech HPC when using NetCDF.jl, it is because NetCDF.jl is attempted to use the JLL-provided MPI instead of the system one. 
+
 To fix this, you need to include the following snippet. It will cause NetCDF to use the correct version of MPI.
 ```
 using ClimaComms; ClimaComms.init(ClimaComms.context())
