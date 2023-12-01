@@ -42,13 +42,6 @@ Match final host !ssh.caltech.edu,*.caltech.edu !exec "nc -z -G 1 login.hpc.calt
     - `nvidia-smi topo -m` shows the connections between GPUs and CPUs
 - `nvtop` gives you a live-refresh of current GPU usage
 
-## Usage etiquette
-
-While GPUs can be used directly, it is always recommended to schedule jobs using SLURM.
-This prevents allocation of multiple jobs on the same GPU, which can cause significant performance degradation.
-
-Notes on interactive jobs via Caltech-HPC: https://www.hpc.caltech.edu/documentation/slurm-commands
-
 # Software
 
 It has a single-node installation of slurm.
@@ -64,3 +57,18 @@ openmpi/4.1.5-cuda julia/1.9.3 cuda/julia-pref
 
 This will set the appropriate Julia preferences, so you should not need to e.g. call `MPIPreferences.use_system_binary()`.
 
+# Usage etiquette
+
+Please avoid using `clima` for long-running CPU-only jobs. The Resnick HPC cluster is better for that.
+
+While GPUs can be used directly, it is always recommended to schedule jobs using Slurm: this prevents allocation of multiple jobs on the same GPU, which can cause significant performance degradation.
+
+For example
+```
+$ srun  --gpus=2 --pty bash -l # request a session with 2 GPUs
+
+$ nvidia-smi -L
+GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-1768fcec-d945-7435-1f8e-85d30cdf310e)
+GPU 1: NVIDIA A100-SXM4-80GB (UUID: GPU-6420b6b9-bb34-a58d-8090-61887fd97931)
+```
+See also notes on interactive jobs via Caltech-HPC: https://www.hpc.caltech.edu/documentation/slurm-commands
