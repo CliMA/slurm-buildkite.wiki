@@ -57,6 +57,10 @@ We have set up a common environment. You can load this by
 ```
 module load common
 ```
+which currently loads 
+```
+openmpi/4.1.5-cuda julia/1.9.3 cuda/julia-pref
+```
 
 This will set the appropriate Julia preferences, so you should not need to e.g. call `MPIPreferences.use_system_binary()`.
 
