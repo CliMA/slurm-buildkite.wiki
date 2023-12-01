@@ -44,6 +44,7 @@ Match final host !ssh.caltech.edu,*.caltech.edu !exec "nc -z -G 1 login.hpc.calt
 
 While GPUs can be used directly, it is always recommended to schedule jobs using SLURM.
 This prevents allocation of multiple jobs on the same GPU, which can cause significant performance degradation.
+To get a temporary resource allocation for an interactive job, please use `salloc`: https://slurm.schedmd.com/salloc.html
 
 
 # Software
