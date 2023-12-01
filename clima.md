@@ -42,7 +42,8 @@ Match final host !ssh.caltech.edu,*.caltech.edu !exec "nc -z -G 1 login.hpc.calt
     - `nvidia-smi topo -m` shows the connections between GPUs and CPUs
 - `nvtop` gives you a live-refresh of current GPU usage
 
-While you can use the GPUs directly, I would generally recommend using slurm to manage the resources.
+While GPUs can be used directly, it is always recommended to schedule jobs using SLURM.
+This prevents allocation of multiple jobs on the same GPU, which can cause significant performance degradation.
 
 
 # Software
