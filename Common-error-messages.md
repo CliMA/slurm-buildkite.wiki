@@ -161,3 +161,5 @@ To fix this, you need to include the following snippet. It will cause NetCDF to 
 ```
 using ClimaComms; ClimaComms.init(ClimaComms.context())
 ```
+
+Update: The same error just came up when running a GPU job with `srun`, even with the ClimaComms line above. To avoid this situation (_without_ running on MPI) I added the `--mpi=none` flag to the `srun` command.
