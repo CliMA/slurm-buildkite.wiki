@@ -1,4 +1,4 @@
-# Everything that went wrong with CI or anything related
+# Everything that went wrong with CI and related
 
 ## 06 March 2024
 
