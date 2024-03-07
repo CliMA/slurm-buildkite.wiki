@@ -13,6 +13,8 @@ Eg:
 #### Due to
 Unclear
 
+#### Solved? **NO**
+
 ## 🔴 06 March 2024 (#1)
 
 Module system on central is broken. Modules are not correctly loaded, jobs crash.
@@ -28,9 +30,12 @@ Loading climacommon/2024_02_27
 #### Due to
 External factors
 
+#### Solved? **YES**
 
 Legend:
 
 🔴 = we cannot merge PRs
+
 🟡 = we can still merge PRs, but things are not working as expected.
+
 🟢 = everything is working as expected
