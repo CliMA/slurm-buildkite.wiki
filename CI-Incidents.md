@@ -11,7 +11,8 @@ Eg:
 ![image](https://github.com/CliMA/slurm-buildkite/assets/9167485/72113574-f0dd-4fb4-a9a9-1aa32785e13b)
 
 #### Due to
-Unclear
+
+Slrum option `SLURM_GPU_BIND=none`.
 
 #### Solved? **NO**
 
