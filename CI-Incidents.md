@@ -1,6 +1,5 @@
 # Everything that went wrong with CI and related
-
-Current system status: 🟢
+## Current system status: 🟢
 
 ## 🟡 06 March 2024 -- 07 March 2024 (#2)
 
