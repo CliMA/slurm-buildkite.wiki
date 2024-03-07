@@ -32,6 +32,9 @@ External factors
 
 #### Solved? **YES**
 
+- Established that the problem is not on our side.
+- Sent an email to IMSS reporting the problem with steps to reproduce.
+
 Legend:
 
 🔴 = we cannot merge PRs
