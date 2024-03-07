@@ -2,7 +2,7 @@
 
 Current system status: 🟡 (incident #2)
 
-## 🟡 06 March 2026 -- (#2)
+## 🟡 06 March 2024 -- (#2)
 
 SLURM on clima schedules multiple GPU jobs on the same GPUs.
 
