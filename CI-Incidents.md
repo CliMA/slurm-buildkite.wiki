@@ -21,6 +21,13 @@ SLRUM option `SLURM_GPU_BIND=none`. The option was introduce to allow device to 
 - Asked Scott to upgrade SLRUM
 - Verified that new flag behaves as expected
 
+#### Required change:
+
+```diff
+-  SLURM_GPU_BIND: none # https://github.com/open-mpi/ompi/issues/11949#issuecomment-1737712291
++  SLRUM_GRES_FLAGS: "allow-task-sharing"
+```
+
 ## 🔴 06 March 2024 (#1)
 
 Module system on central is broken. Modules are not correctly loaded, jobs crash.
