@@ -1,8 +1,8 @@
 # Everything that went wrong with CI and related
 
-Current system status: 🟡 (incident #2)
+Current system status: 🟢
 
-## 🟡 06 March 2024 -- (#2)
+## 🟡 06 March 2024 -- 07 March 2024 (#2)
 
 SLURM on clima schedules multiple GPU jobs on the same GPUs.
 
@@ -12,9 +12,15 @@ Eg:
 
 #### Due to
 
-Slrum option `SLURM_GPU_BIND=none`.
+SLRUM option `SLURM_GPU_BIND=none`. The option was introduce to allow device to device communication in MPI runs, given that SLRUM did not support this feature well. (see [comment](https://github.com/open-mpi/ompi/issues/11949#issuecomment-1737712291)). This flag messed with how GPUs were used.
 
-#### Solved? **NO**
+#### Solved? **YES**
+
+- Diagnosed problem 
+- Tested and verified that removing the flag distributes jobs correctly
+- Found that the new version of SLURM contains a potential fix for this
+- Asked Scott to upgrade SLRUM
+- Verified that new flag behaves as expected
 
 ## 🔴 06 March 2024 (#1)
 
