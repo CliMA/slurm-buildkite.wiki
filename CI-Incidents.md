@@ -1,6 +1,23 @@
 # Everything wrong with CI and related
-## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----5))
+## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----6))
 #### Days since the last incident: 0
+
+## 🟡 14 March 2024 -- (#6)
+
+Two Atmos perf jobs have varying allocations between builds (not runs). No clear cause has been identified.
+
+flame graph GPU job
+* hpc-33-13 with allocs 2196768 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17404#018e3553-da5b-44c8-9609-7c285eb3a073))
+* On p100:
+* hpc-25-20 with allocs 1662248 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17410#018e38ff-073a-4023-9da1-e254765a5aeb))
+* hpc-25-23 with allocs 1719992 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17412#018e3920-ae90-4a64-955a-4316d8939a80))
+* failed on hpc-26-14 with allocs 2127136 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17415#_))
+
+flame graph perf job (diagnostics)
+* hpc-24-21 with allocs 20596072 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17403#018e3532-ab96-4ddf-b148-5c8d1ef51433))
+* hpc-22-21 with allocs 20596072 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17410#018e38ff-0737-408d-b899-707d48f96df6))
+* hpc-22-12 with allocs 10877544 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17412#018e3920-ae8e-4ab1-832c-24d8db335b9d))
+* hpc-22-13 with allocs 20596072 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17415#018e3931-481b-48f1-913d-b4d140b7b8df))
 
 ## 🟡 06 March 2024 -- (#5)
 
