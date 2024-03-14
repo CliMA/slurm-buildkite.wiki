@@ -1,5 +1,17 @@
 # Everything wrong with CI and related
-## Current system status: 🟡 (#3, #4)
+## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----5))
+
+## 🟡 06 March 2024 -- (#5)
+
+4 GPU jobs on Clima run with errors that indicate problems with direct memory access ([build](https://buildkite.com/clima/climaatmos-target-gpu-simulations/builds/219#018e2bee-bbbf-4475-95ef-fb7a3477a206)). 
+
+Error:
+
+```
+	[clima.gps.caltech.edu:3961726] Failed to register remote memory, rc=-1
+```
+
+#### Solved? **NO**
 
 ## 🟡 13 March 2024 -- (#4)
 
@@ -35,7 +47,6 @@ Eg
 * failed on hpc-22-12 with allocs 10877544 because alloc limit was too large ([build](https://buildkite.com/clima/climaatmos-ci/builds/17412#018e3920-ae8e-4ab1-832c-24d8db335b9d))
 3. decreased allocation limit to 17877544
 * failed on hpc-22-13 with allocs 20596072 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17415#018e3931-481b-48f1-913d-b4d140b7b8df))
-
 
 #### Solved? **NO**
 
