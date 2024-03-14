@@ -8,7 +8,7 @@
 Error:
 
 ```
-	[clima.gps.caltech.edu:3961726] Failed to register remote memory, rc=-1
+[clima.gps.caltech.edu:3961726] Failed to register remote memory, rc=-1
 ```
 
 #### Solved? **NO**
