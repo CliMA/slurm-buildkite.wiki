@@ -1,5 +1,20 @@
 # Everything wrong with CI and related
-## Current system status: 🟡 (#3)
+## Current system status: 🟡 (#3, #4)
+
+## 🟡 13 March 2024 -- (#4)
+
+Some ClimaAtmos jobs time out when being profiled with nsys. 
+
+Error:
+```
+The timeout expired.
+```
+
+Example: [build](https://buildkite.com/clima/climaatmos-ci/builds/17444#018e3a8e-24f5-482e-a2e9-4434b539335f)
+
+#### Solved? **NO**
+
+We are currently working around it by removing the nsys calls.
 
 ## 🟡 13 March 2024 -- (#3)
 
