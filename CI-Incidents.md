@@ -4,7 +4,7 @@
 
 ## 🟡 06 March 2024 -- (#5)
 
-4 GPU jobs on Clima run with errors that indicate problems with direct memory access ([build](https://buildkite.com/clima/climaatmos-target-gpu-simulations/builds/219#018e2bee-bbbf-4475-95ef-fb7a3477a206)). 
+4 GPU jobs on Clima run with errors that indicate problems with direct memory access ([build](https://buildkite.com/clima/climaatmos-target-gpu-simulations/builds/219#018e2bee-bbbf-4475-95ef-fb7a3477a206)). It does not prevent merging PRs, but seems to lead to some problems.
 
 Error:
 
