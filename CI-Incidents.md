@@ -1,5 +1,28 @@
 # Everything wrong with CI and related
-## Current system status: 🟢
+## Current system status: 🟡 (#3)
+
+## 🟡 13 March 2024 -- (#3)
+
+Some of the ClimaAtmos allocation jobs seem to be non-deterministic.
+
+Eg
+
+- flame graph GPU job
+1. failed with allocations 1.3x previous limit ([build](https://buildkite.com/clima/climaatmos-ci/builds/17404#018e3553-da5b-44c8-9609-7c285eb3a073))
+2. updated the buildkite pipeline to request only P100, which:
+* passed on hpc-25-20 with allocs 1662248 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17410#018e38ff-073a-4023-9da1-e254765a5aeb))
+* passed on hpc-25-23 with allocs 1719992 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17412#018e3920-ae90-4a64-955a-4316d8939a80))
+* failed on hpc-26-14 with allocs 2127136 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17415#_))
+- flame graph perf job (diagnostics)
+1. initially failed with allocations 1.9x previous limit ([build](https://buildkite.com/clima/climaatmos-ci/builds/17403#018e3532-ab96-4ddf-b148-5c8d1ef51433))
+2. I increased the allocation limit to 20596072
+* passed on hpc-22-21 with allocs 20596072 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17410#018e38ff-0737-408d-b899-707d48f96df6))
+* failed on hpc-22-12 with allocs 10877544 because alloc limit was too large ([build](https://buildkite.com/clima/climaatmos-ci/builds/17412#018e3920-ae8e-4ab1-832c-24d8db335b9d))
+3. decreased allocation limit to 17877544
+* failed on hpc-22-13 with allocs 20596072 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17415#018e3931-481b-48f1-913d-b4d140b7b8df))
+
+
+#### Solved? **NO**
 
 ## 🟡 06 March 2024 -- 07 March 2024 (#2)
 
