@@ -2,6 +2,19 @@
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6))
 #### Days since the last incident: 0
 
+## 🔴 18 March 2024 (#7)
+
+The `nsight` module was broken. Admins updated the module and removed the old one. 
+
+#### Due to
+
+External factors.
+
+#### Solved? **YES**
+
+Update to `climacommon/2024_03_18`.
+
+
 ## 🟡 14 March 2024 -- (#6)
 
 Two Atmos perf jobs have varying allocations between builds (not runs). No clear cause has been identified.
