@@ -2,6 +2,17 @@
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6))
 #### Days since the last incident: 0
 
+## 🟡 19 March 2024 -- (#8)
+
+Some ClimaAtmos jobs failed due to the following error. They run fine when retrying.
+
+Error:
+```
+srun: error: Unable to confirm allocation for job 40519699: Unable to contact slurm controller (connect failure)
+srun: Check SLURM_JOB_ID environment variable. Expired or invalid job 40519699
+🚨 Error: Error tearing down job executor: The global pre-exit hook exited with status 1
+```
+
 ## 🔴 18 March 2024 (#7)
 
 The `nsight` module was broken. Admins updated the module and removed the old one. 
