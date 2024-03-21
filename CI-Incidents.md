@@ -1,6 +1,6 @@
 # Everything wrong with CI and related
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6))
-#### Days since the last incident: 0
+#### Days since the last incident: 1
 
 ## 🟡 19 March 2024 -- (#8)
 
@@ -53,6 +53,7 @@ Error:
 [clima.gps.caltech.edu:3961726] Failed to register remote memory, rc=-1
 ```
 
+This is also seen in ClimaCoupler runs with 4 GPUs, but not with 2 or 1 GPUs ([build](https://buildkite.com/clima/climacoupler-target-gpu-simulations/builds/50#018e33a1-2099-4ee4-a437-f78e11fa291c)).
 #### Solved? **NO**
 
 ## 🟡 13 March 2024 -- (#4)
