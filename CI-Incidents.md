@@ -2,6 +2,15 @@
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6))
 #### Days since the last incident: 1
 
+## 🟡 20 March 2024 -- (#9)
+
+Random job failure during solve.
+
+![Screen Shot 2024-03-21 at 8 00 21 AM](https://github.com/CliMA/slurm-buildkite/assets/38083334/b09d63b4-ef64-4aab-9dbc-5c246666cfea)
+
+
+https://buildkite.com/clima/climacoupler-longruns/builds/502#018e6135-a881-42d8-a63b-9e27837cb1fd
+
 ## 🟡 19 March 2024 -- (#8)
 
 Some ClimaAtmos jobs failed due to the following error. They run fine when retrying.
