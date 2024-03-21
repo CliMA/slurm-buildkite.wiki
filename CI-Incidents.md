@@ -10,7 +10,7 @@ Random job failure during solve.
 
 Due to
 
-Simulation failing but error throwing failing due to string interpolation (not GPU friendly)
+Simulation failing but proper error message throwing failing due to string interpolation (not GPU friendly)
 
 https://buildkite.com/clima/climacoupler-longruns/builds/502#018e6135-a881-42d8-a63b-9e27837cb1fd
 
