@@ -8,8 +8,15 @@ Random job failure during solve.
 
 ![Screen Shot 2024-03-21 at 8 00 21 AM](https://github.com/CliMA/slurm-buildkite/assets/38083334/b09d63b4-ef64-4aab-9dbc-5c246666cfea)
 
+Due to
+
+Simulation failing but error throwing failing due to string interpolation (not GPU friendly)
 
 https://buildkite.com/clima/climacoupler-longruns/builds/502#018e6135-a881-42d8-a63b-9e27837cb1fd
+
+Solved? 
+Will be solved in https://github.com/CliMA/ClimaCoupler.jl/issues/711. 
+
 
 ## 🟡 19 March 2024 -- (#8)
 
