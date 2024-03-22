@@ -43,19 +43,6 @@ srun: Check SLURM_JOB_ID environment variable. Expired or invalid job 40519699
 🚨 Error: Error tearing down job executor: The global pre-exit hook exited with status 1
 ```
 
-## 🔴 18 March 2024 (#7)
-
-The `nsight` module was broken. Admins updated the module and removed the old one. 
-
-#### Due to
-
-External factors.
-
-#### Solved? **YES**
-
-Update to `climacommon/2024_03_18`.
-
-
 ## 🟡 14 March 2024 -- (#6)
 
 Two Atmos perf jobs have varying allocations between builds (not runs). No clear cause has been identified.
@@ -127,6 +114,18 @@ Eg
 
 <details>
   <summary>Click me for solved incidents</summary>
+
+## 🔴 18 March 2024 (#7)
+
+The `nsight` module was broken. Admins updated the module and removed the old one. 
+
+#### Due to
+
+External factors.
+
+#### Solved? **YES**
+
+Update to `climacommon/2024_03_18`.
 
 ## 🟡 06 March 2024 -- 07 March 2024 (#2)
 
