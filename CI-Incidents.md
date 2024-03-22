@@ -1,6 +1,20 @@
 # Everything wrong with CI and related
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6))
-#### Days since the last incident: 1
+#### Days since the last incident: 0
+
+## 🟡 22 March 2024 -- (#10)
+
+ClimaLand CI failing because files in depot can't be found. E.g. in [this build](https://buildkite.com/clima/climaland-ci/builds/3637#018e6733-ad2c-48b9-bb59-8b6780a71135).
+
+Error message:
+```
+ERROR: LoadError: InitError: could not load library "/central/scratch/esm/slurm-buildkite/climaland-ci/depot/default/artifacts/ee4659b15eaedd38f43a66a85f17d45f8a4401c7/lib/libload_time_mpi_constants.so"
+/central/scratch/esm/slurm-buildkite/climaland-ci/depot/default/artifacts/ee4659b15eaedd38f43a66a85f17d45f8a4401c7/lib/libload_time_mpi_constants.so: cannot open shared object file: No such file or directory
+```
+
+This happened yesterday and we cleared the land depot, but since it's happening again we should investigate further.
+
+Solved? **No**
 
 ## 🟡 20 March 2024 -- (#9)
 
