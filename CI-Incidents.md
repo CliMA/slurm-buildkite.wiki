@@ -86,7 +86,7 @@ Example: [build](https://buildkite.com/clima/climaatmos-ci/builds/17444#018e3a8e
 #### Solved? **NO**
 
 We are currently working around it by removing the nsys calls.
-
+  
 ## 🟡 13 March 2024 -- (#3)
 
 Some of the ClimaAtmos allocation jobs seem to be non-deterministic.
@@ -108,6 +108,11 @@ Eg
 * failed on hpc-22-13 with allocs 20596072 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17415#018e3931-481b-48f1-913d-b4d140b7b8df))
 
 #### Solved? **NO**
+
+
+
+<details>
+  <summary>Click me for solved incidents</summary>
 
 ## 🟡 06 March 2024 -- 07 March 2024 (#2)
 
@@ -156,6 +161,8 @@ External factors (IMSS pushed a broken update to `login3`)
 
 - Established that the problem is not on our side.
 - Sent an email to IMSS reporting the problem with steps to reproduce.
+
+</details>
 
 Legend:
 
