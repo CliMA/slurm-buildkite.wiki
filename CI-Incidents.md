@@ -2,6 +2,16 @@
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6), [#10](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-22-march-2024----10))
 #### Days since the last incident: 0
 
+## 🟡 1 April 2024 -- (#11)
+Random job failure in ClimaAtmos ci. Example [build](https://buildkite.com/clima/climaatmos-ci/builds/17983#018e9a95-e002-487f-b8c2-ad8b4d36bf8e). The jobs run fine when retrying.
+
+Error message:
+```
+srun: error: Unable to confirm allocation for job 40597723: Socket timed out on send/recv operation
+srun: Check SLURM_JOB_ID environment variable. Expired or invalid job 40597723
+🚨 Error: Error setting up job executor: The global environment hook exited with status 1
+```
+
 ## 🟡 22 March 2024 -- (#10)
 
 ClimaLand CI failing because files in depot can't be found. E.g. in [this build](https://buildkite.com/clima/climaland-ci/builds/3637#018e6733-ad2c-48b9-bb59-8b6780a71135).
