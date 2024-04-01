@@ -12,6 +12,13 @@ srun: Check SLURM_JOB_ID environment variable. Expired or invalid job 40597723
 🚨 Error: Error setting up job executor: The global environment hook exited with status 1
 ```
 
+Also seen in ClimaLand.jl ([build](https://buildkite.com/clima/climaland-ci/builds/3715)), and runs fine when re-run.
+
+Error message:
+```
+slurm_load_jobs error: Socket timed out on send/recv operation
+🚨 Error: Error setting up job executor: The global environment hook exited with status 1
+```
 ## 🟡 22 March 2024 -- (#10)
 
 ClimaLand CI failing because files in depot can't be found. E.g. in [this build](https://buildkite.com/clima/climaland-ci/builds/3637#018e6733-ad2c-48b9-bb59-8b6780a71135).
