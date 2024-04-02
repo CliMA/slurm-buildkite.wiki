@@ -2,7 +2,7 @@
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6), [#10](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-22-march-2024----10))
 #### Days since the last incident: 0
 
-## 🟡 1 April 2024 -- (#11)
+## 🟡 1 April 2024 --  2 April 2024 (#11)
 Random job failure in ClimaAtmos ci. Example [build](https://buildkite.com/clima/climaatmos-ci/builds/17983#018e9a95-e002-487f-b8c2-ad8b4d36bf8e). The jobs run fine when retrying.
 
 Error message:
@@ -19,6 +19,21 @@ Error message:
 slurm_load_jobs error: Socket timed out on send/recv operation
 🚨 Error: Error setting up job executor: The global environment hook exited with status 1
 ```
+
+#### Due to
+
+`slurm-buildkite` has a [setup](https://github.com/CliMA/slurm-buildkite/blob/d271652a2a348a0a850cbfccc30b3874245ed8cb/hooks/environment#L24
+) and teardown steps to create the same temporary folders on multiple nodes (for MPI runs). These steps were calling slurm from within a slurm job. Sometimes, slurm would timeout, and the job would abort.
+
+To workaround this, we use `pdsh`. For example, for the teardown step:
+```diff
+-srun --ntasks-per-node=1 --ntasks=${SLURM_JOB_NUM_NODES} rm -rf "/tmp/slurm_${SLURM_JOB_ID}"
++pdsh -w $SLURM_NODELIST rm -rf "/tmp/slurm_${SLURM_JOB_ID}"
+```
+`pdsh` does not invoke slurm, but executes the command on all nodes, making the solution more robust with respect to slurm outages.
+
+Solved? **YES**
+
 ## 🟡 22 March 2024 -- (#10)
 
 ClimaLand CI failing because files in depot can't be found. E.g. in [this build](https://buildkite.com/clima/climaland-ci/builds/3637#018e6733-ad2c-48b9-bb59-8b6780a71135).
@@ -32,22 +47,6 @@ ERROR: LoadError: InitError: could not load library "/central/scratch/esm/slurm-
 This happened yesterday and we cleared the land depot, but since it's happening again we should investigate further.
 
 Solved? **No**
-
-## 🟡 20 March 2024 -- (#9)
-
-Random job failure during solve.
-
-![Screen Shot 2024-03-21 at 8 00 21 AM](https://github.com/CliMA/slurm-buildkite/assets/38083334/b09d63b4-ef64-4aab-9dbc-5c246666cfea)
-
-Due to: bug
-
-Simulation failing but proper error message throwing failing due to string interpolation (not GPU friendly)
-
-https://buildkite.com/clima/climacoupler-longruns/builds/502#018e6135-a881-42d8-a63b-9e27837cb1fd
-
-Solved? 
-Will be solved in https://github.com/CliMA/ClimaCoupler.jl/issues/711. 
-
 
 ## 🟡 14 March 2024 -- (#6)
 
@@ -133,6 +132,22 @@ srun: Check SLURM_JOB_ID environment variable. Expired or invalid job 40597723
 ```
 
 Solved? **No, but it doesn't seem to be occuring anymore**
+
+## 🟡 20 March 2024 -- (#9)
+
+Random job failure during solve.
+
+![Screen Shot 2024-03-21 at 8 00 21 AM](https://github.com/CliMA/slurm-buildkite/assets/38083334/b09d63b4-ef64-4aab-9dbc-5c246666cfea)
+
+Due to: bug
+
+Simulation failing but proper error message throwing failing due to string interpolation (not GPU friendly)
+
+https://buildkite.com/clima/climacoupler-longruns/builds/502#018e6135-a881-42d8-a63b-9e27837cb1fd
+
+Solved? 
+Will be solved in https://github.com/CliMA/ClimaCoupler.jl/issues/711. 
+
 
 ## 🟡 19 March 2024 -- (#8)
 
