@@ -1,38 +1,6 @@
 # Everything wrong with CI and related
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6), [#10](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-22-march-2024----10))
-#### Days since the last incident: 0
-
-## 🟡 1 April 2024 --  2 April 2024 (#11)
-Random job failure in ClimaAtmos ci. Example [build](https://buildkite.com/clima/climaatmos-ci/builds/17983#018e9a95-e002-487f-b8c2-ad8b4d36bf8e). The jobs run fine when retrying.
-
-Error message:
-```
-srun: error: Unable to confirm allocation for job 40597723: Socket timed out on send/recv operation
-srun: Check SLURM_JOB_ID environment variable. Expired or invalid job 40597723
-🚨 Error: Error setting up job executor: The global environment hook exited with status 1
-```
-
-Also seen in ClimaLand.jl ([build](https://buildkite.com/clima/climaland-ci/builds/3715)), and runs fine when re-run.
-
-Error message:
-```
-slurm_load_jobs error: Socket timed out on send/recv operation
-🚨 Error: Error setting up job executor: The global environment hook exited with status 1
-```
-
-#### Due to
-
-`slurm-buildkite` has a [setup](https://github.com/CliMA/slurm-buildkite/blob/d271652a2a348a0a850cbfccc30b3874245ed8cb/hooks/environment#L24
-) and teardown steps to create the same temporary folders on multiple nodes (for MPI runs). These steps were calling slurm from within a slurm job. Sometimes, slurm would timeout, and the job would abort.
-
-To workaround this, we use `pdsh`. For example, for the teardown step:
-```diff
--srun --ntasks-per-node=1 --ntasks=${SLURM_JOB_NUM_NODES} rm -rf "/tmp/slurm_${SLURM_JOB_ID}"
-+pdsh -w $SLURM_NODELIST rm -rf "/tmp/slurm_${SLURM_JOB_ID}"
-```
-`pdsh` does not invoke slurm, but executes the command on all nodes, making the solution more robust with respect to slurm outages.
-
-Solved? **YES**
+#### Days since the last incident: 3
 
 ## 🟡 22 March 2024 -- (#10)
 
@@ -64,6 +32,8 @@ flame graph perf job (diagnostics)
 * hpc-22-21 with allocs 20596072 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17410#018e38ff-0737-408d-b899-707d48f96df6))
 * hpc-22-12 with allocs 10877544 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17412#018e3920-ae8e-4ab1-832c-24d8db335b9d))
 * hpc-22-13 with allocs 20596072 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17415#018e3931-481b-48f1-913d-b4d140b7b8df))
+
+Solved? **No**
 
 ## 🟡 06 March 2024 -- (#5)
 
@@ -119,6 +89,38 @@ Eg
 
 <details>
   <summary>Click me for solved incidents</summary>
+
+## 🟡 1 April 2024 --  2 April 2024 (#11)
+Random job failure in ClimaAtmos ci. Example [build](https://buildkite.com/clima/climaatmos-ci/builds/17983#018e9a95-e002-487f-b8c2-ad8b4d36bf8e). The jobs run fine when retrying.
+
+Error message:
+```
+srun: error: Unable to confirm allocation for job 40597723: Socket timed out on send/recv operation
+srun: Check SLURM_JOB_ID environment variable. Expired or invalid job 40597723
+🚨 Error: Error setting up job executor: The global environment hook exited with status 1
+```
+
+Also seen in ClimaLand.jl ([build](https://buildkite.com/clima/climaland-ci/builds/3715)), and runs fine when re-run.
+
+Error message:
+```
+slurm_load_jobs error: Socket timed out on send/recv operation
+🚨 Error: Error setting up job executor: The global environment hook exited with status 1
+```
+
+#### Due to
+
+`slurm-buildkite` has a [setup](https://github.com/CliMA/slurm-buildkite/blob/d271652a2a348a0a850cbfccc30b3874245ed8cb/hooks/environment#L24
+) and teardown steps to create the same temporary folders on multiple nodes (for MPI runs). These steps were calling slurm from within a slurm job. Sometimes, slurm would timeout, and the job would abort.
+
+To workaround this, we use `pdsh`. For example, for the teardown step:
+```diff
+-srun --ntasks-per-node=1 --ntasks=${SLURM_JOB_NUM_NODES} rm -rf "/tmp/slurm_${SLURM_JOB_ID}"
++pdsh -w $SLURM_NODELIST rm -rf "/tmp/slurm_${SLURM_JOB_ID}"
+```
+`pdsh` does not invoke slurm, but executes the command on all nodes, making the solution more robust with respect to slurm outages.
+
+Solved? **YES**
 
 ## 🟡 25 March 2024 -- (#11)
 
