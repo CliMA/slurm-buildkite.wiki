@@ -8,6 +8,13 @@ CI across all repos has had very high wait times today. This is because the GPU 
 
 Solved? **No**
 
+#### Due to: external factors
+
+A combination of problems:
+- nodes failing on central
+- high utilization of the cluster
+- issues with the scheduler (if there are several jobs waiting in one queue, jobs in other queues wouldn't start even if resources are available)
+
 ## 🟡 22 March 2024 -- (#10)
 
 ClimaLand CI failing because files in depot can't be found. E.g. in [this build](https://buildkite.com/clima/climaland-ci/builds/3637#018e6733-ad2c-48b9-bb59-8b6780a71135).
