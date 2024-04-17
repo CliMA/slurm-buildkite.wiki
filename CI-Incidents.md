@@ -2,6 +2,22 @@
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6), [#10](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-22-march-2024----10))
 #### Days since the last incident: 0
 
+## 🟡 17 April 2024 -- (#12)
+
+The coupler depot fails pretty frequently but it's not clear why. We want to document instances of its failure here to find a pattern in them.
+
+- 17 April 2024: Multiple packages fail to precompile; the package files for them can't be found in the depot ([failing build](https://buildkite.com/clima/climacoupler-ci/builds/3417#018eecf0-0371-44ad-aaea-6722a8dab886))
+  - Example error message: 
+> Failed to precompile ClimaCorePlots [cf7c7e5a-b407-4c48-9047-11a94a308626] to "/central/scratch/esm/slurm-buildkite/climacoupler-ci/depot/cpu/compiled/v1.10/ClimaCorePlots/jl_EfTnJc".
+ERROR: LoadError: SystemError: opening file "/central/scratch/esm/slurm-buildkite/shared_depot/packages/BlockArrays/wTlvd/src/blockindices.jl": No such file or directory
+  - Previous run on coupler CI failed because of a lack of memory (see [build](https://buildkite.com/clima/climacoupler-ci/builds/3416#018eea4d-b775-4150-869f-60868871700f)). Maybe this failure caused the run to exit incorrectly and corrupt some files.
+    - Error message:
+> slurmstepd: error: Detected 2 oom-kill event(s) in StepId=40868531.1. Some of your processes may have been killed by the cgroup out-of-memory handler.
+srun: error: hpc-90-30: task 6: Out Of Memory
+srun: launch/slurm: _step_signal: Terminating StepId=40868531.1
+slurmstepd: error: *** STEP 40868531.1 ON hpc-90-30 CANCELLED AT 2024-04-16T21:43:03 ***
+
+
 ## 🔴 9 April 2024 -- (#11)
 
 CI across all repos has had very high wait times today. This is because the GPU queue on new-central is full; as of 5pm, 983 jobs are waiting, 98 of which are ours. Our node is also down, so we can't run jobs on that either. Both CPU and GPU runs are stuck waiting for agents. This is pretty disruptive as nothing can be merged while this remains unresolved.
