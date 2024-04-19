@@ -2,7 +2,7 @@
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6), [#10](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-22-march-2024----10))
 #### Days since the last incident: 0
 
-## 🟡 Coupler depot failures -- (#12)
+## 🟡 Coupler frequent depot failures -- (#12)
 
 The coupler depot fails pretty frequently but it's not clear why. We want to document instances of its failure here to find a pattern in them.
 
@@ -18,34 +18,6 @@ ERROR: LoadError: SystemError: opening file "/central/scratch/esm/slurm-buildkit
 srun: error: hpc-90-30: task 6: Out Of Memory
 srun: launch/slurm: _step_signal: Terminating StepId=40868531.1
 slurmstepd: error: *** STEP 40868531.1 ON hpc-90-30 CANCELLED AT 2024-04-16T21:43:03 ***
-
-
-## 🔴 9 April 2024 -- (#11)
-
-CI across all repos has had very high wait times today. This is because the GPU queue on new-central is full; as of 5pm, 983 jobs are waiting, 98 of which are ours. Our node is also down, so we can't run jobs on that either. Both CPU and GPU runs are stuck waiting for agents. This is pretty disruptive as nothing can be merged while this remains unresolved.
-
-Solved? **No**
-
-#### Due to: external factors
-
-A combination of problems:
-- nodes failing on central
-- high utilization of the cluster
-- issues with the scheduler (if there are several jobs waiting in one queue, jobs in other queues wouldn't start even if resources are available)
-
-## 🟡 22 March 2024 -- (#10)
-
-ClimaLand CI failing because files in depot can't be found. E.g. in [this build](https://buildkite.com/clima/climaland-ci/builds/3637#018e6733-ad2c-48b9-bb59-8b6780a71135).
-
-Error message:
-```
-ERROR: LoadError: InitError: could not load library "/central/scratch/esm/slurm-buildkite/climaland-ci/depot/default/artifacts/ee4659b15eaedd38f43a66a85f17d45f8a4401c7/lib/libload_time_mpi_constants.so"
-/central/scratch/esm/slurm-buildkite/climaland-ci/depot/default/artifacts/ee4659b15eaedd38f43a66a85f17d45f8a4401c7/lib/libload_time_mpi_constants.so: cannot open shared object file: No such file or directory
-```
-
-This happened yesterday and we cleared the land depot, but since it's happening again we should investigate further.
-
-Solved? **No**
 
 ## 🟡 14 March 2024 -- (#6)
 
@@ -120,6 +92,34 @@ Eg
 
 <details>
   <summary>Click me for solved incidents</summary>
+
+## 🟡 22 March 2024 -- (#10)
+
+ClimaLand CI failing because files in depot can't be found. E.g. in [this build](https://buildkite.com/clima/climaland-ci/builds/3637#018e6733-ad2c-48b9-bb59-8b6780a71135).
+
+Error message:
+```
+ERROR: LoadError: InitError: could not load library "/central/scratch/esm/slurm-buildkite/climaland-ci/depot/default/artifacts/ee4659b15eaedd38f43a66a85f17d45f8a4401c7/lib/libload_time_mpi_constants.so"
+/central/scratch/esm/slurm-buildkite/climaland-ci/depot/default/artifacts/ee4659b15eaedd38f43a66a85f17d45f8a4401c7/lib/libload_time_mpi_constants.so: cannot open shared object file: No such file or directory
+```
+
+This happened yesterday and we cleared the land depot, but since it's happening again we should investigate further.
+
+Solved? **No**
+
+## 🔴 9 April 2024 -- 13 April 2024 (#11)
+
+CI across all repos has had very high wait times today. This is because the GPU queue on new-central is full; as of 5pm, 983 jobs are waiting, 98 of which are ours. Our node is also down, so we can't run jobs on that either. Both CPU and GPU runs are stuck waiting for agents. This is pretty disruptive as nothing can be merged while this remains unresolved.
+
+Solved? **Yes**
+
+#### Due to: external factors
+
+A combination of problems:
+- nodes failing on central
+- high utilization of the cluster
+- issues with the scheduler (if there are several jobs waiting in one queue, jobs in other queues wouldn't start even if resources are available)
+
 
 ## 🟡 1 April 2024 --  2 April 2024 (#11)
 Random job failure in ClimaAtmos ci. Example [build](https://buildkite.com/clima/climaatmos-ci/builds/17983#018e9a95-e002-487f-b8c2-ad8b4d36bf8e). The jobs run fine when retrying.
