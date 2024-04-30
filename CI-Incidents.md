@@ -1,6 +1,6 @@
 # Everything wrong with CI and related
 ## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6), [#10](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-22-march-2024----10))
-#### Days since the last incident: 0
+#### Days since the last incident: 13
 
 ## 🟡 Coupler frequent depot failures -- (#12)
 
