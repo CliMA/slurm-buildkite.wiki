@@ -50,7 +50,8 @@ Error:
 
 This is also seen in ClimaCoupler runs with 4 GPUs, but not with 2 or 1 GPUs ([build](https://buildkite.com/clima/climacoupler-target-gpu-simulations/builds/50#018e33a1-2099-4ee4-a437-f78e11fa291c)).
 
-30 April 2024: Seen again in ClimaCoupler, even after increasing `slurm_mem` to 20GB for atmos-only runs and 26GB for coupled runs ([build](https://buildkite.com/clima/climacoupler-cpu-gpu-benchmarks/builds/107#018f3004-efad-4a8e-b634-1875c1fd3b47)).
+30 April 2024: Seen again in ClimaCoupler, even after increasing `slurm_mem` to 20GB for atmos-only runs and 26GB for coupled runs ([build](https://buildkite.com/clima/climacoupler-cpu-gpu-benchmarks/builds/107#018f3004-efad-4a8e-b634-1875c1fd3b47)). It happens when using either Float32 or Float64.
+
 #### Solved? **NO**
 
 ## 🟡 13 March 2024 -- (#4)
