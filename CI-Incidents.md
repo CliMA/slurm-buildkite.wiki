@@ -1,5 +1,5 @@
 # Everything wrong with CI and related
-## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#5](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-06-march-2024----5), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6))
+## Current system status: 🟡 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6))
 #### Days since the last incident: 15
 
 ## 🟡 Coupler frequent depot failures -- (#12)
@@ -37,26 +37,6 @@ flame graph perf job (diagnostics)
 * hpc-22-13 with allocs 20596072 ([build](https://buildkite.com/clima/climaatmos-ci/builds/17415#018e3931-481b-48f1-913d-b4d140b7b8df))
 
 Solved? **No**
-
-## 🟡 06 March 2024 -- (#5)
-
-4 GPU jobs on Clima run with errors that indicate problems with direct memory access ([build](https://buildkite.com/clima/climaatmos-target-gpu-simulations/builds/219#018e2bee-bbbf-4475-95ef-fb7a3477a206)). It does not prevent merging PRs, but seems to lead to some problems.
-
-Error:
-
-```
-[clima.gps.caltech.edu:3961726] Failed to register remote memory, rc=-1
-```
-
-This is also seen in ClimaCoupler runs with 4 GPUs, but not with 2 or 1 GPUs ([build](https://buildkite.com/clima/climacoupler-target-gpu-simulations/builds/50#018e33a1-2099-4ee4-a437-f78e11fa291c)).
-
-30 April 2024: Seen again in ClimaCoupler, even after increasing `slurm_mem` to 20GB for atmos-only runs and 26GB for coupled runs ([build](https://buildkite.com/clima/climacoupler-cpu-gpu-benchmarks/builds/107#018f3004-efad-4a8e-b634-1875c1fd3b47)). It happens when using either Float32 or Float64.
-
-#### Solved? **Yes**
-
-We see this error when clima is saturated (i.e. all GPUs are in use). For example, [this run](https://buildkite.com/clima/climacoupler-cpu-gpu-benchmarks/builds/115#018f3655-4952-41ac-9f36-0134f59065fa) displays the remote memory error and was run when all 8 GPUs were in use. [This run](https://buildkite.com/clima/climacoupler-cpu-gpu-benchmarks/builds/124) corresponds to the same commit, but was run with no other jobs running on clima (4/8 GPUs idle), and it does not display the remote memory error.
-
-This error doesn't seem to impact performance or correctness, and has a simple workaround if we really need a run without it, so I think it's somewhat resolved.
 
 ## 🟡 13 March 2024 -- (#4)
 
@@ -99,6 +79,26 @@ Eg
 
 <details>
   <summary>Click me for solved incidents</summary>
+
+## 🟡 06 March 2024 -- (#5)
+
+4 GPU jobs on Clima run with errors that indicate problems with direct memory access ([build](https://buildkite.com/clima/climaatmos-target-gpu-simulations/builds/219#018e2bee-bbbf-4475-95ef-fb7a3477a206)). It does not prevent merging PRs, but seems to lead to some problems.
+
+Error:
+
+```
+[clima.gps.caltech.edu:3961726] Failed to register remote memory, rc=-1
+```
+
+This is also seen in ClimaCoupler runs with 4 GPUs, but not with 2 or 1 GPUs ([build](https://buildkite.com/clima/climacoupler-target-gpu-simulations/builds/50#018e33a1-2099-4ee4-a437-f78e11fa291c)).
+
+30 April 2024: Seen again in ClimaCoupler, even after increasing `slurm_mem` to 20GB for atmos-only runs and 26GB for coupled runs ([build](https://buildkite.com/clima/climacoupler-cpu-gpu-benchmarks/builds/107#018f3004-efad-4a8e-b634-1875c1fd3b47)). It happens when using either Float32 or Float64.
+
+#### Solved? **Yes**
+
+We see this error when clima is saturated (i.e. all GPUs are in use). For example, [this run](https://buildkite.com/clima/climacoupler-cpu-gpu-benchmarks/builds/115#018f3655-4952-41ac-9f36-0134f59065fa) displays the remote memory error and was run when all 8 GPUs were in use. [This run](https://buildkite.com/clima/climacoupler-cpu-gpu-benchmarks/builds/124) corresponds to the same commit, but was run with no other jobs running on clima (4/8 GPUs idle), and it does not display the remote memory error.
+
+This error doesn't seem to impact performance or correctness, and has a simple workaround if we really need a run without it, so I think it's somewhat resolved.
 
 ## 🟡 22 March 2024 -- (#10)
 
