@@ -2,13 +2,15 @@
 ## Current system status: 🟢 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6))
 #### Days since the last incident: 15
 
-## 🟡 20 May 2024
+## 🟢 20 May 2024 -- 22 May 2024
 
 Atmos GPU benchmark edmf jobs time out 
 
 https://buildkite.com/clima/climaatmos-ci/builds/18919
 https://buildkite.com/clima/climaatmos-ci/builds/18898
 https://buildkite.com/clima/climaatmos-ci/builds/18921
+
+Fixed by https://github.com/CliMA/ClimaAtmos.jl/pull/3039
 
 ## 🟡 Coupler frequent depot failures -- (#12)
 
