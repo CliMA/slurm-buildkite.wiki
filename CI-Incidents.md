@@ -2,6 +2,10 @@
 ## Current system status: 🟢 ([#3](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----3), [#4](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-13-march-2024----4), [#6](https://github.com/CliMA/slurm-buildkite/wiki/CI-Incidents#-14-march-2024----6))
 #### Days since the last incident: 15
 
+## 27 May 2024
+
+Update to CUDA 5.4 is broken. Error is related to `poll` not found.
+
 ## 🟢 20 May 2024 -- 22 May 2024
 
 Atmos GPU benchmark edmf jobs time out 
