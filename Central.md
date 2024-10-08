@@ -14,7 +14,7 @@ Host hpc
 
 Now, running `ssh hpc` will connect you to a login node on Central. You can use a login node to access files, set up software, or do other lightweight tasks, but they should not be used for any computation. For that, you need to request a compute node, which you can do by running the following (or something similar):
 
-`srun --pty -t 01:00:00 --reservation=clima -p expansion bash`
+`srun --pty -t 01:00:00 -p expansion bash`
 
 ## About the machine
 
