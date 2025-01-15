@@ -1,6 +1,6 @@
 
 ## Getting access
-Email help@caltech.edu or open a ticket with IMSS and request access.
+Email help@caltech.edu or open a ticket with IMSS and request access, or ask Leilani to add you to the central `esm` group.
 
 ## Setting up
 
