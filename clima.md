@@ -72,3 +72,22 @@ GPU 0: NVIDIA A100-SXM4-80GB (UUID: GPU-1768fcec-d945-7435-1f8e-85d30cdf310e)
 GPU 1: NVIDIA A100-SXM4-80GB (UUID: GPU-6420b6b9-bb34-a58d-8090-61887fd97931)
 ```
 See also notes on interactive jobs via Caltech-HPC: https://www.hpc.caltech.edu/documentation/slurm-commands
+
+# Weekend scheduled runs on clima
+(updated Jan 16, 2025)
+
+#### ClimaAtmos [longruns](https://buildkite.com/clima/climaatmos-gpulongruns)
+- Friday 10pm PST -  (est.) Saturday 6pm PST
+- runs use 18 x 1 GPU (up to 12h each)
+
+#### ClimaCoupler [benchmarks](https://buildkite.com/clima/climacoupler-cpu-gpu-benchmarks)
+- Saturday 9pm PST - (est.) Sunday 12am PST
+- runs use 4 x 4 GPUs (10-15 mins each)
+
+#### ClimaCoupler [longruns](https://buildkite.com/clima/climacoupler-longruns)
+- Sunday 12am PST - (est.) Monday 12am PST
+- runs use 2 x 1 GPU on clima (22h each)
+
+#### ClimaCoupler [AMIP](https://buildkite.com/clima/climacoupler-amip)
+- Sunday 12am PST - (est.) Wednesday 12am PST
+- run uses 1 GPU (3 days)
