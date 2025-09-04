@@ -1,6 +1,6 @@
 # Setting up a new machine (with MPITrampoline)
 
-While Clima codes should work with any implementation of MPI, we found that [MPITrampoline](https://github.com/eschnett/MPIwrapper) provides the most stable results on cluster. This how-to guide describes how to set up a new machine using MPITrampoline. Note that each machine is unique, so this is a general guide and it might not lead to best performances.
+While Clima codes should work with any implementation of MPI, we found that [MPITrampoline](https://github.com/eschnett/MPItrampoline) provides the most stable results on cluster. This how-to guide describes how to set up a new machine using MPITrampoline. Note that each machine is unique, so this is a general guide and it might not lead to best performances.
 
 ### What is needed
 
