@@ -60,7 +60,7 @@ binary = "MPItrampoline_jll"
 ```
 This usually goes in ~/.julia/prefs/MPIPreferences.toml, which may need to be created if it doesn't exist.
 
-#### 5. Run
+#### 5. Run and test:
 
 When you use MPITrampoline, you can run your code with
 ```
