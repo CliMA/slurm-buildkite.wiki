@@ -78,7 +78,7 @@ See also notes on interactive jobs via Caltech-HPC: https://www.hpc.caltech.edu/
 
 #### ClimaCoupler [nightly amip](https://buildkite.com/clima/climacoupler-coarse-nightly-amip)
 - Monday - Thursday, 6pm EST - (est.) next day 6am EST
-- runs use 4 x 1 GPU (up to 12h each)
+- runs use 5 x 1 GPU (4 of them up to 12h each, 1 takes ~1h)
 
 #### ClimaLand [longruns](https://buildkite.com/clima/climaland-long-runs/)
 - Monday 7pm EST - (est.) Tuesday 2am EST
