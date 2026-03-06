@@ -11,4 +11,4 @@ julia> DocumenterTools.genkeys(user="CliMA", repo="ClimaSeaIce.jl")
 The following steps should be done for each repo in the CliMA organization:
 - add public key (with write access) called "DOCUMENTER_KEY" to github settings > deploy keys
 - add private key to github settings > secrets and variables > actions > new repo secret
-- make sure gha workflow has env: DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
+- make sure gha workflow has `env: DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}`
