@@ -87,13 +87,9 @@ See also notes on interactive jobs via Caltech-HPC: https://www.hpc.caltech.edu/
 - runs use 3 x 1 GPU (1h each)
 
 #### ClimaAtmos [longruns](https://buildkite.com/clima/climaatmos-gpulongruns)
-- Friday 8pm PST -  (est.) Saturday 4pm PST
+- Friday 8pm PST -  (est.) Saturday 12pm PST
 - runs use 10 x 1 GPU (up to 12h each)
 
-#### ClimaCoupler [benchmarks](https://buildkite.com/clima/climacoupler-cpu-gpu-benchmarks)
-- Saturday 9pm PST - (est.) Sunday 12am PST
-- runs use 2 x 1 + 4 x 2 GPUs (up to 1h each)
-
 #### ClimaCoupler [longruns](https://buildkite.com/clima/climacoupler-longruns)
-- Sunday 12am PST - (est.) Monday 12am PST
+- Saturday 10pm PST - (est.) Sunday 10pm PST
 - runs use 7 x 1 GPU (12 - 24h each)
